@@ -1,0 +1,9 @@
+# Environments
+.venv
+.env
+
+# Cache files
+__pycache__
+
+# Database
+instance
