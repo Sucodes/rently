@@ -17,7 +17,7 @@ def create_app(config=None):
     bcrypt = Bcrypt(app)
     stripe.api_key = os.getenv("STRIPE_SECRET_KEY")
 
-    CORS(app, resources={r"/api/*": {"origins": os.getenv("ALLOWED_ORIGINS")}})
+    CORS(app, resources={r"/api/*": {"origins": ["http://localhost:5173", "https://rently-eibq.onrender.com"]}})
 
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///project.db"
     app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY")
