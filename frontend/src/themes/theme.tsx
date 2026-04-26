@@ -43,12 +43,12 @@ export const theme: Theme = createTheme({
       }
     },
     MuiButton: {
-        styleOverrides: {
-            root: {
-                '&:focus': { outline: 'none' },
-                '&:focus-visible': { outline: 'none', boxShadow: 'none' }
-            }
+      styleOverrides: {
+        root: {
+          '&:focus': { outline: 'none' },
+          '&:focus-visible': { outline: 'none', boxShadow: 'none' }
         }
+      }
     }
   }
 });

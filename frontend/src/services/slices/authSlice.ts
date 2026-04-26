@@ -31,7 +31,7 @@ const authSlice = createSlice({
       localStorage.setItem('user', JSON.stringify(action.payload.user));
     },
 
-    logout: (state) => {
+    logout: state => {
       state.user = null;
       state.access_token = null;
 

@@ -1,10 +1,4 @@
-import {
-  Box,
-  Card,
-  CardContent,
-  CardMedia,
-  Typography
-} from '@mui/material';
+import { Box, Card, CardContent, CardMedia, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router';
 import { toast } from 'react-toastify';
 import {

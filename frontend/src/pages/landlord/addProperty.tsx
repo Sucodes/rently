@@ -40,7 +40,9 @@ const AddProperty = () => {
       property_type: '',
       image: ''
     },
-    resolver: yupResolver(createPropertyValidator) as unknown as Resolver<FormValues>
+    resolver: yupResolver(
+      createPropertyValidator
+    ) as unknown as Resolver<FormValues>
   });
 
   const [addProperty, { isLoading, isSuccess }] = useAddPropertyMutation();
@@ -158,7 +160,7 @@ const AddProperty = () => {
           </form>
         </Box>
 
-        <Box sx={{gap: 2, display: 'flex', flexDirection: 'column' }}>
+        <Box sx={{ gap: 2, display: 'flex', flexDirection: 'column' }}>
           <Button
             variant="contained"
             text={isSuccess ? 'Created' : 'Create Listing'}
@@ -170,7 +172,7 @@ const AddProperty = () => {
             loadingIcon={isLoading}
             onClick={handleSubmit(onSubmit)}
           />
-          <Typography variant='subtitle2'>
+          <Typography variant="subtitle2">
             Listings created here will be marked as internal Rently listings and
             attached to your landlord account.
           </Typography>

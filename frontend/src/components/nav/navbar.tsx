@@ -14,7 +14,7 @@ import { logout } from '../../services/slices/authSlice';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router';
 import Breadcrumb from './breadcrumb';
-import { ShoppingCart, Logout, Payments, Add } from '@mui/icons-material';
+import { ShoppingCart, Logout, Add } from '@mui/icons-material';
 
 const NavBar = () => {
   const user = useAppSelector(state => state.auth.user);

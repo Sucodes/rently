@@ -2,7 +2,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { Button } from '../../components/button';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router';
-import { FormInput, FormPassword, FormRadio} from '../../components/form';
+import { FormInput, FormPassword, FormRadio } from '../../components/form';
 import { useForm, type Resolver, type SubmitHandler } from 'react-hook-form';
 import { useRegisterUserMutation } from '../../services/api/baseApi';
 import { registerAuthValidator } from './validator/authFormValidator';

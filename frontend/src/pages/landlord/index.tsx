@@ -1,11 +1,5 @@
-import {
-  Box,
-  Grid,
-  Typography
-} from '@mui/material';
-import {
-  useGetPropertiesQuery
-} from '../../services/api/baseApi';
+import { Box, Grid, Typography } from '@mui/material';
+import { useGetPropertiesQuery } from '../../services/api/baseApi';
 import PropertyCard from '../../components/cards/propertyCard';
 
 const LandlordPage = () => {

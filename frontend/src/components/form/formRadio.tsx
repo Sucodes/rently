@@ -1,4 +1,10 @@
-import { Box, FormControlLabel, FormLabel, Radio, RadioGroup } from '@mui/material';
+import {
+  Box,
+  FormControlLabel,
+  FormLabel,
+  Radio,
+  RadioGroup
+} from '@mui/material';
 import { Controller, type FieldValues } from 'react-hook-form';
 import type { FormRadioProps } from './types/formTypes';
 
@@ -40,7 +46,7 @@ export default function FormRadio<FormValueT extends FieldValues>(
                         height: '1rem',
                         border: '.094rem solid #D0D5DD',
                         ml: '.5rem',
-                        gap: '1.5rem',
+                        gap: '1.5rem'
                       }}
                     />
                   }

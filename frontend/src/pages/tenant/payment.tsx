@@ -122,11 +122,9 @@ const Payment = () => {
       }}
     >
       <Paper sx={{ p: 4 }}>
-        <Typography variant="h5">
-          Complete Payment
-        </Typography>
+        <Typography variant="h5">Complete Payment</Typography>
 
-        <Typography variant='body2'>Amount: €{amount}</Typography>
+        <Typography variant="body2">Amount: €{amount}</Typography>
 
         <Elements stripe={stripePromise} options={{ clientSecret }}>
           <CheckoutForm
@@ -139,4 +137,4 @@ const Payment = () => {
   );
 };
 
-export default Payment
+export default Payment;

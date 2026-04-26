@@ -6,9 +6,9 @@ const Breadcrumb = () => {
   const navigate = useNavigate();
   const pathnames = location.pathname.split('/').filter(x => x);
 
-//   const formatLabel = (value: string) => {
-//     return value.replace('-', ' ').replace(/\b\w/g, char => char.toUpperCase());
-//   };
+  //   const formatLabel = (value: string) => {
+  //     return value.replace('-', ' ').replace(/\b\w/g, char => char.toUpperCase());
+  //   };
 
   const crumbName = (element: string) => {
     if (element.startsWith('properties')) {
@@ -51,6 +51,6 @@ const Breadcrumb = () => {
       })}
     </Breadcrumbs>
   );
-}
+};
 
 export default Breadcrumb;

@@ -7,13 +7,7 @@ import type { FormControlProps } from './types/formTypes';
 export default function FormInput<FormValueT extends FieldValues>(
   props: FormControlProps<FormValueT>
 ) {
-  const {
-    label,
-    name,
-    control,
-    type = 'text',
-    ...rest
-  } = props;
+  const { label, name, control, type = 'text', ...rest } = props;
 
   const handleFormInputChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
