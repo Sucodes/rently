@@ -30,11 +30,29 @@ const PropertyDetails = () => {
   if (!property) return <Typography>Property not found</Typography>;
 
   return (
-    <Box>
-      <Card>
+    <Box
+      sx={{
+        width: '100%'
+      }}
+    >
+      <Card
+        elevation={0}
+        sx={{
+          border: '1px solid #ccc',
+          borderRadius: '.75rem'
+        }}
+      >
         <CardMedia component="img" height="360" image={property.image} />
 
-        <CardContent>
+        <CardContent
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            padding: 2,
+            height: 'calc(100% - 360px)'
+          }}
+        >
           <Typography variant="h4">{property.title}</Typography>
           <Typography>
             {property.address}, {property.location}, {property.county}
@@ -49,7 +67,7 @@ const PropertyDetails = () => {
             variant="contained"
             disabled={property.booked || bookingLoading}
             onClick={() => handleBook()}
-            styleOverrides={{ mt: 3 }}
+            styleOverrides={{ mt: 3, width: 'fit-content' }}
             text={property.booked ? 'Already Booked' : 'Book Property'}
           />
         </CardContent>

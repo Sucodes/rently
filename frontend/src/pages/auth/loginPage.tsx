@@ -9,6 +9,7 @@ import { Link, useNavigate } from 'react-router';
 import { FormInput, FormPassword } from '../../components/form';
 import { useForm, type Resolver, type SubmitHandler } from 'react-hook-form';
 import { loginAuthValidator } from './validator/authFormValidator';
+import rently from '../../assets/rently.png';
 
 type FormValues = {
   email: string;
@@ -83,8 +84,33 @@ const Login = () => {
           }}
         >
           <Box sx={{ textAlign: 'center', mb: '1.5rem' }}>
-            <Typography>Welcome Back to Rently</Typography>
-            <Typography>
+            <Box
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}
+            >
+              <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
+                Welcome Back to
+              </Typography>
+              <Box
+                component="img"
+                src={rently}
+                alt="Rently"
+                sx={{
+                  width: '5rem',
+                  margin: '0 auto'
+                }}
+              />
+            </Box>
+
+            <Typography
+              variant="body1"
+              sx={{
+                color: ' #98A2B3'
+              }}
+            >
               Enter your credentials to access your account
             </Typography>
           </Box>
@@ -125,9 +151,7 @@ const Login = () => {
               </Typography>
               <Link to="/register">
                 <Typography
-                  sx={{
-                    marginLeft: '0.1875rem'
-                  }}
+                  variant="body1"
                 >
                   Sign up
                 </Typography>

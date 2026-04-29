@@ -1,4 +1,3 @@
-import type { SxProps, Theme } from '@mui/material';
 import type { ReactNode } from 'react';
 import type { Control, FieldPath, FieldValues } from 'react-hook-form';
 
@@ -29,14 +28,15 @@ export interface FormPasswordProps<
   checkPassword?: boolean;
 }
 
-export interface FormFileInputProps<
+export interface FormSelectOption {
+  title: string;
+  value: string;
+}
+
+export interface FormSelectProps<
   FormValueT extends FieldValues
 > extends FormControlProps<FormValueT> {
-  supportedFiles: string;
-  startIcon?: ReactNode;
-  fileInputButtonStyle: SxProps<Theme>;
-  setFile: (file: File | null) => void;
-  setPreview?: (file: string | ArrayBuffer | null) => void;
+  options: FormSelectOption[];
 }
 
 export interface RadioData {

@@ -10,12 +10,27 @@ const Bookings = () => {
   if (isLoading) return <Typography>Loading bookings...</Typography>;
 
   return (
-    <Box>
-      <Typography variant="h4">My Bookings</Typography>
+    <Box sx={{
+      width: '100%'
+    }}>
+      <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
+        My Bookings
+      </Typography>
 
       {bookings.map(booking => (
-        <Card key={booking.booking_id} sx={{ mb: 2 }}>
-          <CardContent>
+        <Card
+          elevation={0}
+          key={booking.booking_id}
+          sx={{ margin: '3rem 0rem', border: '1px solid #ccc', borderRadius: '.75rem' }}
+        >
+          <CardContent
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: 1
+            }}
+          >
             <Typography>Booking ID: {booking.booking_id}</Typography>
             <Typography>Property ID: {booking.property_id}</Typography>
             <Typography>Status: {booking.status}</Typography>
@@ -25,6 +40,7 @@ const Bookings = () => {
                 variant="contained"
                 onClick={() => navigate(`/payments/${booking.booking_id}`)}
                 text="Pay Deposit"
+                styleOverrides={{ width: 'fit-content' }}
               />
             )}
           </CardContent>

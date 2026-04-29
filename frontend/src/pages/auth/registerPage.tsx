@@ -6,7 +6,8 @@ import { FormInput, FormPassword, FormRadio } from '../../components/form';
 import { useForm, type Resolver, type SubmitHandler } from 'react-hook-form';
 import { useRegisterUserMutation } from '../../services/api/baseApi';
 import { registerAuthValidator } from './validator/authFormValidator';
-import { Box, Typography } from '@mui/material';
+import { Box, Paper, Typography } from '@mui/material';
+import rently from '../../assets/rently.png';
 
 type FormValues = {
   name: string;
@@ -17,6 +18,7 @@ type FormValues = {
 
 const Register = () => {
   const navigate = useNavigate();
+  const [registerUser, { isLoading, isSuccess }] = useRegisterUserMutation();
 
   const {
     handleSubmit,
@@ -34,8 +36,6 @@ const Register = () => {
       registerAuthValidator
     ) as unknown as Resolver<FormValues>
   });
-
-  const [registerUser, { isLoading, isSuccess }] = useRegisterUserMutation();
 
   const onSubmit: SubmitHandler<FormValues> = async data => {
     try {
@@ -61,14 +61,51 @@ const Register = () => {
         margin: {
           md: '0 auto'
         },
-        padding: '2.5rem',
-        pt: '7rem'
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: {
+          xs: 0,
+          md: '2rem 2rem 2rem 2rem'
+        }
       }}
     >
-      <Box sx={{ width: { lg: '29.125rem' } }}>
-        <Box sx={{ mb: '2.5rem' }}>
-          <Typography variant="h5">Welcome To Rently</Typography>
-          <Typography>
+      <Paper
+        elevation={0}
+        sx={{
+          width: '100%',
+          maxWidth: '32rem',
+          padding: '2.5rem 1.5rem',
+          borderRadius: '.75rem'
+        }}
+      >
+        <Box sx={{ mb: '1.5rem' }}>
+          <Box
+            sx={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          >
+            <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
+              Welcome Back to
+            </Typography>
+            <Box
+              component="img"
+              src={rently}
+              alt="Rently"
+              sx={{
+                width: '5rem',
+                margin: '0 auto'
+              }}
+            />
+          </Box>
+          <Typography
+            sx={{
+              color: ' #98A2B3'
+            }}
+            variant="body1"
+          >
             Your Platform to Effortless Rental Management.
           </Typography>
         </Box>
@@ -125,7 +162,7 @@ const Register = () => {
             Privacy Policy{' '}
           </Typography>
         </Box>
-      </Box>
+      </Paper>
     </Box>
   );
 };

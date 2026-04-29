@@ -32,7 +32,7 @@ export default function FormRadio<FormValueT extends FieldValues>(
           >
             {label}
           </FormLabel>
-          <RadioGroup {...field} {...rest}>
+          <RadioGroup row {...field} {...rest}>
             {radioData.map((element, index) => {
               return (
                 <FormControlLabel
@@ -45,8 +45,8 @@ export default function FormRadio<FormValueT extends FieldValues>(
                         width: '1rem',
                         height: '1rem',
                         border: '.094rem solid #D0D5DD',
-                        ml: '.5rem',
-                        gap: '1.5rem'
+                        ml: '.75rem',
+                        gap: '5rem'
                       }}
                     />
                   }
@@ -54,6 +54,12 @@ export default function FormRadio<FormValueT extends FieldValues>(
                   label={element.heading}
                   labelPlacement="end"
                   {...rest}
+                  sx={{
+                    '& .MuiFormControlLabel-label': {
+                      color: ' rgba(0, 0, 0, 0.6)',
+                      ml: '0.5rem'
+                    }
+                  }}
                 />
               );
             })}

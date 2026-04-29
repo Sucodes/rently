@@ -9,22 +9,32 @@ const LandlordPage = () => {
   if (isLoading) return <Typography>Loading your properties...</Typography>;
 
   return (
-    <Box>
+    <Box sx={{ width: '100%' }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
-        <Typography variant="h5">See all your properties</Typography>
+        <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
+          See all your properties
+        </Typography>
       </Box>
 
       <Grid
         sx={{
           display: 'flex',
-          flexDirection: 'row',
-          justifyContent: 'space-between'
+          flexDirection: { xs: 'column', md: 'row' },
+          justifyContent: 'space-between',
+          alignItems: 'center'
         }}
         container
         spacing={3}
       >
         {properties.map(property => (
-          <Grid key={property.property_id}>
+          <Grid
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              justifyContent: 'space-between'
+            }}
+            key={property.property_id}
+          >
             <PropertyCard {...property} />
           </Grid>
         ))}

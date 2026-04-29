@@ -26,7 +26,12 @@ const PropertyCard = (property: Property) => {
   return (
     <Card
       elevation={0}
-      sx={{ width: 250, height: 400, border: '1px solid #ccc' }}
+      sx={{
+        width: 250,
+        height: 400,
+        border: '1px solid #ccc',
+        borderRadius: '.75rem'
+      }}
     >
       <CardMedia
         component="img"
@@ -40,16 +45,23 @@ const PropertyCard = (property: Property) => {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: 2
+          padding: 2,
+          height: 'calc(100% - 180px)'
         }}
       >
-        <Typography variant="subtitle1">{property.title}</Typography>
+        <Typography variant="subtitle1" sx={{
+          fontWeight: 'bold',
+        }}>{property.title}</Typography>
         <Typography variant="body2">
           {property.county}, {property.location}
         </Typography>
         <Typography variant="body2">€{property.price}</Typography>
         {user && user.role === 'tenant' ? (
-          <Typography variant="body2">
+          <Typography variant="body2" sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 0.5
+          }}>
             {property.verification_status}{' '}
             {property.verification_status === 'verified' && (
               <Verified color="success" />

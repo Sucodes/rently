@@ -1,85 +1,118 @@
-import { useState } from 'react';
-import { Box, Grid, MenuItem, TextField, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import { useGetPropertiesQuery } from '../../services/api/baseApi';
 import PropertyCard from '../../components/cards/propertyCard';
 import { Button } from '../../components/button';
+import { useForm } from 'react-hook-form';
+import { FormInput, FormSelect } from '../../components/form';
+
+type FormValues = {
+  county: string;
+  maxPrice: string;
+  minPrice: string;
+  source: string;
+};
+
+const countyOptions = [
+  { title: 'All', value: 'all' },
+  { title: 'Dublin', value: 'dublin' },
+  { title: 'Mayo', value: 'mayo' },
+  { title: 'Cork', value: 'cork' },
+  { title: 'Galway', value: 'galway' }
+];
+
+const sourceOptions = [
+  { title: 'Internal', value: 'internal' },
+  { title: 'Fáilte Ireland', value: 'fáilte-ireland' }
+];
 
 const TenantPage = () => {
-  const [county, setCounty] = useState('');
-  const [maxPrice, setMaxPrice] = useState('');
-  const [minPrice, setMinPrice] = useState('');
-  const [source, setSource] = useState('');
+  const { control, getValues, reset } = useForm<FormValues>({
+    mode: 'onTouched',
+    defaultValues: {
+      county: '',
+      maxPrice: '',
+      minPrice: '',
+      source: ''
+    }
+  });
 
   const query = new URLSearchParams();
 
-  if (county) query.append('county', county);
-  if (maxPrice) query.append('maximum_price', maxPrice);
-  if (minPrice) query.append('minimum_price', minPrice);
-  if (source) query.append('source', source);
+  if (getValues('county')) query.append('county', getValues('county'));
+  if (getValues('maxPrice'))
+    query.append('maximum_price', getValues('maxPrice'));
+  if (getValues('minPrice'))
+    query.append('minimum_price', getValues('minPrice'));
+  if (getValues('source')) query.append('source', getValues('source'));
 
   const { data: properties = [], isLoading } = useGetPropertiesQuery(
     query.toString()
   );
 
-  if (county) query.append('county', county);
-  if (maxPrice) query.append('maximum_price', maxPrice);
-  if (minPrice) query.append('minimum_price', minPrice);
-  if (source) query.append('source', source);
-
   const handleReset = () => {
-    setCounty('');
-    setMaxPrice('');
-    setMinPrice('');
-    setSource('');
+    reset({
+      county: '',
+      maxPrice: '',
+      minPrice: '',
+      source: ''
+    });
   };
 
   if (isLoading) return <Typography>Loading properties...</Typography>;
 
   return (
-    <Box>
-      <Typography variant="h5">Find Accommodation</Typography>
+    <Box sx={{ width: '100%'}}>
+      <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
+        Find Accommodation
+      </Typography>
 
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
-        <Box>
-          <TextField
-            select
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          m: '2rem 0rem',
+          flexDirection: { xs: 'column', md: 'row' }
+        }}
+      >
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column', md: 'row' },
+            gap: { xs: 1, md: 2 },
+            width: {
+              md: 'fit-content',
+              xs: '100%'
+            }
+          }}
+        >
+          <FormSelect<FormValues>
+            control={control}
+            name="county"
             label="County"
-            value={county}
-            onChange={e => setCounty(e.target.value)}
-            sx={{ width: 200 }}
-          >
-            <MenuItem value="">All</MenuItem>
-            <MenuItem value="Dublin">Dublin</MenuItem>
-            <MenuItem value="Mayo">Mayo</MenuItem>
-            <MenuItem value="Cork">Cork</MenuItem>
-            <MenuItem value="Galway">Galway</MenuItem>
-          </TextField>
+            options={countyOptions}
+          />
 
-          <TextField
+          <FormInput<FormValues>
+            control={control}
             label="Maximum Price"
             type="number"
-            value={maxPrice}
-            onChange={e => setMaxPrice(e.target.value)}
+            name="maxPrice"
           />
 
-          <TextField
+          <FormInput<FormValues>
+            control={control}
             label="Minimum Price"
             type="number"
-            value={minPrice}
-            onChange={e => setMinPrice(e.target.value)}
+            name="minPrice"
           />
 
-          <TextField
-            select
+          <FormSelect<FormValues>
+            control={control}
+            name="source"
             label="Source"
-            value={source}
-            onChange={e => setSource(e.target.value)}
-            sx={{ width: 200 }}
-          >
-            <MenuItem value="">All</MenuItem>
-            <MenuItem value="internal">Internal</MenuItem>
-            <MenuItem value="Fáilte Ireland">Fáilte Ireland</MenuItem>
-          </TextField>
+            options={sourceOptions}
+          />
         </Box>
 
         <Button
@@ -87,7 +120,11 @@ const TenantPage = () => {
           onClick={handleReset}
           text="Reset"
           styleOverrides={{
-            padding: '0rem 1.5rem'
+            height: '2.5rem',
+            width: {
+              md: 'fit-content',
+              xs: '100%'
+            }
           }}
         />
       </Box>
@@ -95,14 +132,22 @@ const TenantPage = () => {
       <Grid
         sx={{
           display: 'flex',
-          flexDirection: 'row',
-          justifyContent: 'space-between'
+          flexDirection: {xs: 'column', md: 'row'},
+          justifyContent: 'space-between',
+          alignItems: 'center'
         }}
         container
         spacing={3}
       >
         {properties.map(property => (
-          <Grid key={property.property_id}>
+          <Grid
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+            }}
+            key={property.property_id}
+          >
             <PropertyCard {...property} />
           </Grid>
         ))}

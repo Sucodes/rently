@@ -28,7 +28,15 @@ const AppLayout = () => {
         </Box>
         <Box
           sx={{
-            padding: '5rem'
+            padding: {
+              xs: 2,
+              sm: 4,
+              md: 6
+            },
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '100%'
           }}
         >
           <ProtectedRoute>

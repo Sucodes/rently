@@ -121,10 +121,28 @@ const Payment = () => {
         pt: '5rem'
       }}
     >
-      <Paper sx={{ p: 4 }}>
-        <Typography variant="h5">Complete Payment</Typography>
+      <Paper
+        elevation={0}
+        sx={{
+          width: '100%',
+          maxWidth: '32rem',
+          padding: 4,
+          borderRadius: '.75rem'
+        }}
+      >
+        <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
+          Complete Payment
+        </Typography>
 
-        <Typography variant="body2">Amount: €{amount}</Typography>
+        <Typography
+          variant="body2"
+          sx={{
+            mb: 2,
+            color: ' #98A2B3'
+          }}
+        >
+          Amount: €{amount}
+        </Typography>
 
         <Elements stripe={stripePromise} options={{ clientSecret }}>
           <CheckoutForm
