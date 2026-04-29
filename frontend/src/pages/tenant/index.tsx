@@ -14,19 +14,20 @@ type FormValues = {
 
 const countyOptions = [
   { title: 'All', value: 'all' },
-  { title: 'Dublin', value: 'dublin' },
-  { title: 'Mayo', value: 'mayo' },
-  { title: 'Cork', value: 'cork' },
-  { title: 'Galway', value: 'galway' }
+  { title: 'Dublin', value: 'Dublin' },
+  { title: 'Mayo', value: 'Mayo' },
+  { title: 'Cork', value: 'Cork' },
+  { title: 'Galway', value: 'Galway' }
 ];
 
 const sourceOptions = [
+  { title: 'All', value: 'all' },
   { title: 'Internal', value: 'internal' },
-  { title: 'Fáilte Ireland', value: 'fáilte-ireland' }
+  { title: 'Fáilte Ireland', value: 'Fáilte Ireland' }
 ];
 
 const TenantPage = () => {
-  const { control, getValues, reset } = useForm<FormValues>({
+  const { control, watch, reset } = useForm<FormValues>({
     mode: 'onTouched',
     defaultValues: {
       county: '',
@@ -36,14 +37,17 @@ const TenantPage = () => {
     }
   });
 
+  const county = watch('county');
+  const maxPrice = watch('maxPrice');
+  const minPrice = watch('minPrice');
+  const source = watch('source');
+
   const query = new URLSearchParams();
 
-  if (getValues('county')) query.append('county', getValues('county'));
-  if (getValues('maxPrice'))
-    query.append('maximum_price', getValues('maxPrice'));
-  if (getValues('minPrice'))
-    query.append('minimum_price', getValues('minPrice'));
-  if (getValues('source')) query.append('source', getValues('source'));
+  if (county && county !== 'all') query.append('county', county);
+  if (maxPrice) query.append('maximum_price', maxPrice);
+  if (minPrice) query.append('minimum_price', minPrice);
+  if (source && source !== 'all') query.append('source', source);
 
   const { data: properties = [], isLoading } = useGetPropertiesQuery(
     query.toString()
@@ -61,7 +65,7 @@ const TenantPage = () => {
   if (isLoading) return <Typography>Loading properties...</Typography>;
 
   return (
-    <Box sx={{ width: '100%'}}>
+    <Box sx={{ width: '100%' }}>
       <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
         Find Accommodation
       </Typography>
@@ -132,7 +136,7 @@ const TenantPage = () => {
       <Grid
         sx={{
           display: 'flex',
-          flexDirection: {xs: 'column', md: 'row'},
+          flexDirection: { xs: 'column', md: 'row' },
           justifyContent: 'space-between',
           alignItems: 'center'
         }}
@@ -144,7 +148,7 @@ const TenantPage = () => {
             sx={{
               display: 'flex',
               flexDirection: 'row',
-              justifyContent: 'space-between',
+              justifyContent: 'space-between'
             }}
             key={property.property_id}
           >
